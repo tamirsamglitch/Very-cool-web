@@ -2,16 +2,51 @@
     ViewData["Title"] = "RDR2";
 }
 
-<div class="text-center text-white">
-    <h1 class="display-4">Welcome to RDR2</h1>
+<!-- Full-screen moving background layer -->
+<div class="rdr2-bg-wrapper">
+    <img src="https://images.hdqwalls.com/wallpapers/red-dead-redemption-2-fan-art-4k-b6.jpg" alt="Red Dead Redemption 2" class="moving-bg" />
+    <div class="dark-overlay"></div>
+</div>
+
+<!-- Your page text on top -->
+<div class="text-center text-white" style="margin-top: 25vh;">
+    <h1 class="display-4" style="text-shadow: 2px 2px 12px rgba(0,0,0,0.9);">Welcome to RDR2</h1>
 </div>
 
 <style>
-    body {
-        background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('https://images5.alphacoders.com/128/1282999.jpg');
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        background-attachment: fixed;
+    .rdr2-bg-wrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -1;
+        overflow: hidden;
+        background-color: #111;
+    }
+
+    .moving-bg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 65% center;
+        animation: slowPan 25s ease-in-out infinite alternate;
+    }
+
+    .dark-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+    }
+
+    /* Double @@ tells Razor this is CSS, not C# */
+    @@keyframes slowPan {
+        0% {
+            transform: scale(1) translate(0, 0);
+        }
+
+        100% {
+            transform: scale(1.12) translate(-2%, -1%);
+        }
     }
 </style>
